@@ -1,0 +1,264 @@
+/* main.css — SecureAuth Design System */
+
+:root {
+  --bg:        #0d1117;
+  --surface:   #161b22;
+  --surface2:  #21262d;
+  --border:    rgba(255,255,255,0.08);
+  --text:      #e6edf3;
+  --muted:     #8b949e;
+  --blue:      #58a6ff;
+  --green:     #3fb950;
+  --red:       #f85149;
+  --yellow:    #e3b341;
+  --radius:    12px;
+  --shadow:    0 8px 32px rgba(0,0,0,0.5);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ── Navbar ────────────────────────────────────────────────── */
+.navbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 100;
+}
+.nav-inner {
+  max-width: 1100px; margin: 0 auto;
+  padding: 14px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-brand {
+  font-weight: 700; font-size: 1.1rem;
+  color: var(--blue); text-decoration: none;
+}
+.nav-right { display: flex; align-items: center; gap: 16px; }
+.nav-user  { color: var(--muted); font-size: 0.88rem; }
+
+/* ── Auth Layout ────────────────────────────────────────────── */
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 32px 16px;
+  background: radial-gradient(ellipse at top, #0f1a2e 0%, var(--bg) 70%);
+}
+
+.auth-card {
+  width: 100%; max-width: 420px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 40px;
+  box-shadow: var(--shadow);
+}
+.auth-card-wide { max-width: 500px; }
+
+.auth-header { text-align: center; margin-bottom: 32px; }
+.auth-icon   { font-size: 2.5rem; margin-bottom: 12px; }
+.auth-header h1 { font-size: 1.6rem; font-weight: 700; margin-bottom: 6px; }
+.auth-header p  { color: var(--muted); font-size: 0.9rem; }
+
+.auth-footer {
+  text-align: center; margin-top: 24px;
+  font-size: 0.88rem; color: var(--muted);
+}
+.auth-footer a { color: var(--blue); text-decoration: none; }
+.auth-footer a:hover { text-decoration: underline; }
+
+/* ── Forms ──────────────────────────────────────────────────── */
+.form-group { margin-bottom: 20px; }
+
+.form-label {
+  display: block; margin-bottom: 6px;
+  font-size: 0.82rem; font-weight: 500;
+  color: var(--muted); text-transform: uppercase; letter-spacing: .05em;
+}
+
+.form-input {
+  width: 100%; padding: 11px 14px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: inherit; font-size: 0.95rem;
+  outline: none; transition: border-color .2s;
+}
+.form-input:focus   { border-color: var(--blue); }
+.form-input.input-error { border-color: var(--red); }
+
+.form-error {
+  display: block; margin-top: 5px;
+  font-size: 0.8rem; color: var(--red);
+}
+
+.form-row {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 20px;
+}
+
+.checkbox-label {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.88rem; color: var(--muted); cursor: pointer;
+}
+.checkbox-label input { accent-color: var(--blue); }
+
+.link-muted { font-size: 0.88rem; color: var(--muted); text-decoration: none; }
+.link-muted:hover { color: var(--blue); }
+
+.input-group { position: relative; }
+.input-group .form-input { padding-right: 44px; }
+.input-toggle {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; cursor: pointer; font-size: 1rem; opacity: .6;
+}
+.input-toggle:hover { opacity: 1; }
+
+.mono-input { font-family: 'JetBrains Mono', monospace; letter-spacing: .2em; text-align: center; }
+
+/* ── Password Strength ──────────────────────────────────────── */
+.pw-strength {
+  height: 4px; background: var(--surface2); border-radius: 999px;
+  margin-top: 8px; overflow: hidden;
+}
+.pw-strength-fill { height: 100%; border-radius: 999px; width: 0%; transition: all .3s; }
+.pw-strength-label { font-size: 0.78rem; color: var(--muted); margin-top: 4px; display: block; }
+
+.requirements-box {
+  background: var(--surface2); border-radius: 8px;
+  padding: 14px 16px; margin-bottom: 20px;
+}
+.req-title { font-size: 0.78rem; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
+.req-list  { list-style: none; }
+.req-list li {
+  font-size: 0.8rem; color: var(--muted);
+  padding: 2px 0; padding-left: 16px; position: relative;
+}
+.req-list li::before { content: "○"; position: absolute; left: 0; }
+.req-list li.req-ok  { color: var(--green); }
+.req-list li.req-ok::before { content: "✓"; }
+
+/* ── Buttons ────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 10px 20px; border-radius: 8px; border: none;
+  font-family: inherit; font-size: 0.9rem; font-weight: 500;
+  cursor: pointer; text-decoration: none; transition: all .2s;
+}
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-primary:hover { background: #79b8ff; }
+.btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+.btn-danger  { background: rgba(248,81,73,.15); color: var(--red); border: 1px solid rgba(248,81,73,.3); }
+.btn-danger:hover { background: rgba(248,81,73,.25); }
+.btn-success { background: rgba(63,185,80,.15); color: var(--green); border: 1px solid rgba(63,185,80,.3); }
+.btn-success:hover { background: rgba(63,185,80,.25); }
+.btn-full { width: 100%; }
+.btn-sm   { padding: 6px 12px; font-size: 0.8rem; }
+
+/* ── Flash Messages ─────────────────────────────────────────── */
+.flash-container { width: 100%; max-width: 500px; margin-bottom: 16px; }
+.alert {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 12px 16px; border-radius: 8px; font-size: 0.88rem;
+  margin-bottom: 8px;
+}
+.alert button { background: none; border: none; cursor: pointer; color: inherit; opacity: .7; }
+.alert-success { background: rgba(63,185,80,.15);  border: 1px solid rgba(63,185,80,.3);  color: var(--green); }
+.alert-danger  { background: rgba(248,81,73,.15);  border: 1px solid rgba(248,81,73,.3);  color: var(--red); }
+.alert-warning { background: rgba(227,179,65,.15); border: 1px solid rgba(227,179,65,.3); color: var(--yellow); }
+.alert-info    { background: rgba(88,166,255,.15); border: 1px solid rgba(88,166,255,.3); color: var(--blue); }
+
+/* ── Dashboard ──────────────────────────────────────────────── */
+.dashboard-wrapper { min-height: 100vh; padding: 0; }
+.dashboard { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+
+.dash-header {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 32px;
+}
+.dash-header h1 { font-size: 1.5rem; font-weight: 700; }
+
+.cards-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px; margin-bottom: 24px;
+}
+.info-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px;
+  display: flex; align-items: flex-start; gap: 14px;
+}
+.card-icon  { font-size: 1.8rem; flex-shrink: 0; }
+.card-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.card-value { font-size: 1.05rem; font-weight: 600; margin-top: 4px; }
+.card-sub   { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+.security-notice {
+  display: flex; align-items: center; gap: 16px;
+  background: rgba(227,179,65,.1); border: 1px solid rgba(227,179,65,.3);
+  border-radius: var(--radius); padding: 16px 20px; margin-bottom: 24px;
+  font-size: 0.9rem;
+}
+.security-notice strong { display: block; color: var(--yellow); margin-bottom: 3px; }
+.security-notice p { color: var(--muted); font-size: 0.85rem; }
+.security-notice > span { font-size: 1.4rem; }
+.security-notice .btn { margin-left: auto; flex-shrink: 0; }
+
+/* ── Audit Table ────────────────────────────────────────────── */
+.audit-section h2 { font-size: 1.1rem; margin-bottom: 16px; }
+.audit-table {
+  width: 100%; border-collapse: collapse;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+}
+.audit-table th {
+  background: var(--surface2); padding: 12px 16px; text-align: left;
+  font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em;
+}
+.audit-table td {
+  padding: 12px 16px; font-size: 0.88rem;
+  border-bottom: 1px solid var(--border);
+}
+.audit-table tr:last-child td { border-bottom: none; }
+
+.event-badge {
+  padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600;
+}
+.event-login    { background: rgba(63,185,80,.15);  color: var(--green); }
+.event-logout   { background: rgba(88,166,255,.15); color: var(--blue); }
+.event-register { background: rgba(88,166,255,.15); color: var(--blue); }
+.event-password { background: rgba(227,179,65,.15); color: var(--yellow); }
+.event-account  { background: rgba(248,81,73,.15);  color: var(--red); }
+.event-2fa      { background: rgba(188,140,255,.15);color: #bc8cff; }
+
+.mono-text { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; }
+.text-muted  { color: var(--muted); }
+.text-green  { color: var(--green); }
+.text-yellow { color: var(--yellow); }
+.text-red    { color: var(--red); }
+
+/* ── QR Code ────────────────────────────────────────────────── */
+.qr-container { text-align: center; padding: 16px 0; }
+.qr-image     { width: 200px; height: 200px; border-radius: 8px; border: 4px solid white; }
+.secret-box   { background: var(--surface2); border-radius: 8px; padding: 14px; margin: 16px 0; }
+.secret-code  {
+  display: block; font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9rem; color: var(--blue); word-break: break-all;
+  margin-top: 6px; letter-spacing: .05em;
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .auth-card { padding: 28px 20px; }
+  .dash-header { flex-direction: column; gap: 16px; }
+  .cards-grid { grid-template-columns: 1fr; }
+}

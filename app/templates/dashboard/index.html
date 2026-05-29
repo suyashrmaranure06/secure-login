@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block main_class %}dashboard-wrapper{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+
+  <!-- Header -->
+  <div class="dash-header">
+    <div>
+      <h1>Welcome, {{ user.username }} 👋</h1>
+      <p class="text-muted">
+        Last login: {{ user.last_login_at.strftime('%b %d, %Y at %H:%M') if user.last_login_at else 'First login' }}
+        {% if user.last_login_ip %} · from {{ user.last_login_ip }}{% endif %}
+      </p>
+    </div>
+    <a href="{{ url_for('auth.logout') }}" class="btn btn-outline">Sign Out</a>
+  </div>
+
+  <!-- Account Info Cards -->
+  <div class="cards-grid">
+
+    <div class="info-card">
+      <div class="card-icon">👤</div>
+      <div class="card-body">
+        <p class="card-label">Account</p>
+        <p class="card-value">{{ user.username }}</p>
+        <p class="card-sub">{{ user.email }}</p>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="card-icon">🗓️</div>
+      <div class="card-body">
+        <p class="card-label">Member Since</p>
+        <p class="card-value">{{ user.created_at.strftime('%B %d, %Y') }}</p>
+        <p class="card-sub">Account age: {{ (now - user.created_at).days }} days</p>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="card-icon">{{ '✅' if user.two_fa_enabled else '⚠️' }}</div>
+      <div class="card-body">
+        <p class="card-label">Two-Factor Auth</p>
+        <p class="card-value {{ 'text-green' if user.two_fa_enabled else 'text-yellow' }}">
+          {{ 'Enabled' if user.two_fa_enabled else 'Disabled' }}
+        </p>
+        {% if user.two_fa_enabled %}
+          <form method="POST" action="{{ url_for('auth.disable_2fa') }}" style="margin-top:6px">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-sm btn-danger">Disable 2FA</button>
+          </form>
+        {% else %}
+          <a href="{{ url_for('auth.setup_2fa') }}" class="btn btn-sm btn-success" style="margin-top:6px">
+            Enable 2FA
+          </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="card-icon">🔒</div>
+      <div class="card-body">
+        <p class="card-label">Security Status</p>
+        <p class="card-value text-green">Active</p>
+        <p class="card-sub">Session secured</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Security Notice if 2FA not enabled -->
+  {% if not user.two_fa_enabled %}
+  <div class="security-notice">
+    <span>⚠️</span>
+    <div>
+      <strong>Strengthen your account security</strong>
+      <p>Enable Two-Factor Authentication to protect against unauthorized access.</p>
+    </div>
+    <a href="{{ url_for('auth.setup_2fa') }}" class="btn btn-primary btn-sm">Enable Now</a>
+  </div>
+  {% endif %}
+
+  <!-- Audit Log -->
+  <div class="audit-section">
+    <h2>Recent Security Activity</h2>
+    {% if logs %}
+    <table class="audit-table">
+      <thead>
+        <tr>
+          <th>Event</th>
+          <th>IP Address</th>
+          <th>Time</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for log in logs %}
+        <tr>
+          <td>
+            <span class="event-badge event-{{ log.event.split('_')[0] }}">
+              {{ log.event.replace('_', ' ').title() }}
+            </span>
+          </td>
+          <td class="mono-text">{{ log.ip_address or '—' }}</td>
+          <td>{{ log.timestamp.strftime('%b %d, %H:%M') }}</td>
+          <td class="text-muted">{{ log.details or '—' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+      <p class="text-muted" style="padding:16px">No activity recorded yet.</p>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

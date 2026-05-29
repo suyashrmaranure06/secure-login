@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Setup 2FA{% endblock %}
+{% block main_class %}dashboard-wrapper{% endblock %}
+{% block content %}
+<div class="auth-card auth-card-wide">
+  <div class="auth-header">
+    <div class="auth-icon">📱</div>
+    <h1>Enable Two-Factor Auth</h1>
+    <p>Scan the QR code with Google Authenticator or Authy</p>
+  </div>
+
+  <div class="qr-container">
+    <img src="data:image/png;base64,{{ qr_code }}" alt="QR Code" class="qr-image"/>
+  </div>
+
+  <div class="secret-box">
+    <p class="form-label">Manual entry key:</p>
+    <code class="secret-code">{{ secret }}</code>
+  </div>
+
+  <form method="POST" novalidate>
+    {{ csrf_token() }}
+    <div class="form-group">
+      <label class="form-label">Enter the 6-digit code to confirm</label>
+      <input type="text" name="token" class="form-input mono-input"
+             placeholder="000000" maxlength="6" autocomplete="off" autofocus/>
+    </div>
+    <button type="submit" class="btn btn-primary btn-full">Enable 2FA →</button>
+  </form>
+
+  <div class="auth-footer">
+    <a href="{{ url_for('dashboard.index') }}">← Cancel</a>
+  </div>
+</div>
+{% endblock %}

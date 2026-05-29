@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Two-Factor Authentication{% endblock %}
+{% block content %}
+<div class="auth-card">
+  <div class="auth-header">
+    <div class="auth-icon">📱</div>
+    <h1>Two-Factor Auth</h1>
+    <p>Enter the 6-digit code from your authenticator app</p>
+  </div>
+  <form method="POST" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="form-group">
+      {{ form.token.label(class="form-label") }}
+      {{ form.token(class="form-input mono-input" + (" input-error" if form.token.errors else ""),
+                    placeholder="000000", maxlength="6", autocomplete="one-time-code",
+                    autofocus=true) }}
+      {% for error in form.token.errors %}
+        <span class="form-error">{{ error }}</span>
+      {% endfor %}
+    </div>
+    <button type="submit" class="btn btn-primary btn-full">Verify →</button>
+  </form>
+  <div class="auth-footer">
+    <a href="{{ url_for('auth.login') }}">← Back to login</a>
+  </div>
+</div>
+{% endblock %}
